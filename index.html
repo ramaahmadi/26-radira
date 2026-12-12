@@ -1,664 +1,554 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Album 26 - Stories of Resilience</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 — Radira (Rama) · The Man I’m Trying to Be</title>
+  <meta name="description" content="Album 26 karya Radira (Rama) dan buku cerita berilustrasi The Man I’m Trying to Be — sebuah perjalanan lima lagu dari bayangan menuju terang, lengkap dengan pembaca buku PDF edisi Indonesia & Inggris." />
+  <meta property="og:title" content="26 — Radira (Rama) · The Man I’m Trying to Be" />
+  <meta property="og:description" content="Five songs, one journey from shadow to light. Listen to Album 26 and read the illustrated companion book in Indonesian or English." />
+  <meta property="og:image" content="assets/cover_story.jpg" />
+  <meta property="og:type" content="website" />
 
-        * {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .gradient-bg {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-        }
-
-        .card-hover {
-            transition: transform 0.2s ease;
-        }
-
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .song-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .play-button {
-            transition: background-color 0.2s ease;
-        }
-
-        .play-button:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .floating {
-            animation: floating 2s ease-in-out infinite;
-        }
-
-        @keyframes floating {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .fade-in {
-            opacity: 1;
-        }
-
-        /* Mobile Optimizations */
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 1rem;
-            }
-
-            .song-card {
-                padding: 1rem;
-            }
-
-            .play-button,
-            .lyrics-button {
-                padding: 0.75rem;
-                font-size: 0.9rem;
-            }
-
-            .card-hover:hover {
-                transform: none;
-            }
-
-            .floating {
-                animation: none;
-            }
-
-            .text-5xl {
-                font-size: 2.5rem;
-            }
-
-            .text-4xl {
-                font-size: 2rem;
-            }
-
-            .text-2xl {
-                font-size: 1.25rem;
-            }
-
-            .text-xl {
-                font-size: 1.1rem;
-            }
-
-            /* Touch-friendly buttons */
-            button {
-                min-height: 44px;
-                min-width: 44px;
-            }
-
-        }
-
-        /* Album Cover Styles */
-        .album-cover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .album-cover:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.3);
-        }
-
-        .album-cover-container {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .album-cover-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent, rgba(147, 51, 234, 0.1), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-        }
-
-        .album-cover-container:hover::before {
-            transform: translateX(100%);
-        }
-
-        /* Performance optimizations */
-        .backdrop-filter {
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-
-        .bg-opacity-20 {
-            background-color: rgba(0, 0, 0, 0.8);
-        }
-
-        .bg-opacity-30 {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-    </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131a24'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23e8c584'%3E26%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="app.js"></script>
 </head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-<body class="gradient-bg min-h-screen text-white">
-    <!-- Header -->
-    <header class="fixed top-0 w-full bg-black bg-opacity-20 backdrop-filter backdrop-blur-lg z-50">
-        <nav class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold">
-                    <i class="fas fa-music mr-2"></i>26
-                </div>
-                <div class="hidden md:flex space-x-6">
-                    <a href="#home" class="hover:text-gray-300 transition" data-key="nav.home">Home</a>
-                    <a href="#platforms" class="hover:text-gray-300 transition" data-key="nav.platforms">Platforms</a>
-                    <a href="#albumStory" class="hover:text-gray-300 transition" data-key="nav.albumStory">Album
-                        Story</a>
-                    <div class="relative">
-                        <button onclick="toggleLanguageMenu()" class="hover:text-gray-300 transition flex items-center">
-                            <i class="fas fa-globe mr-2"></i>
-                            <span id="currentLang">EN</span>
-                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
-                        </button>
-                        <div id="languageMenu"
-                            class="absolute right-0 mt-2 w-32 bg-gray-800 rounded-lg shadow-lg hidden z-50">
-                            <button onclick="setLanguage('en')"
-                                class="w-full text-left px-4 py-2 hover:bg-gray-700 transition rounded-t-lg">
-                                <i class="fas fa-flag mr-2"></i>English
-                            </button>
-                            <button onclick="setLanguage('id')"
-                                class="w-full text-left px-4 py-2 hover:bg-gray-700 transition rounded-b-lg">
-                                <i class="fas fa-flag mr-2"></i>Bahasa Indonesia
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <button class="md:hidden" onclick="toggleMenu()">
-                    <i class="fas fa-bars text-2xl"></i>
-                </button>
+  <!-- Adaptive Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Album 26 Home">
+        <span class="brand-mark">26</span>
+        <span class="brand-sub">Radira</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" data-i18n="nav.home">Beranda</a>
+        <a href="#platforms" data-i18n="nav.platforms">Dengarkan</a>
+        <a href="#story" data-i18n="nav.story">Kisah 5 Bab</a>
+        <a href="#book" data-i18n="nav.book">Baca Buku</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button type="button" id="mobileDrawerClose" class="mobile-drawer-close" aria-label="Close Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <a href="#home" data-i18n="nav.home">Beranda</a>
+    <a href="#platforms" data-i18n="nav.platforms">Dengarkan</a>
+    <a href="#story" data-i18n="nav.story">Kisah 5 Bab</a>
+    <a href="#book" data-i18n="nav.book">Baca Buku</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (Midnight Rain -> Golden Doorway) -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker" data-i18n="hero.kicker">Album "26" &amp; Buku Cerita · Radira (Rama)</div>
+          <h1 class="hero-title" data-i18n="hero.title">The Man I’m Trying to Be</h1>
+          <p class="hero-album-tag" data-i18n="hero.albumTag">Sebuah kisah dalam lima lagu — dari bayangan menuju terang.</p>
+          <p class="hero-desc" data-i18n="hero.desc">
+            Berawal dari anak tiga belas tahun di lorong rumah sakit berhujan, melewati badai sunyi usia dua puluh enam,
+            keberanian menutup pintu masa lalu, hingga belajar mencintai dengan utuh tanpa kehilangan jati diri.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#book" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span data-i18n="hero.ctaBook">Baca Buku PDF</span>
+            </a>
+            <a href="#platforms" class="btn btn-outline-light">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <span data-i18n="hero.ctaListen">Dengarkan Album "26"</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaArtistLabel">Karya</span>
+              <span class="meta-value" data-i18n="hero.metaArtistVal">Radira (Rama)</span>
             </div>
-        </nav>
-    </header>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaReleaseLabel">Tanggal Rilis</span>
+              <span class="meta-value" data-i18n="hero.metaReleaseVal">22 Mei 2026</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaFormatLabel">Edisi</span>
+              <span class="meta-value" data-i18n="hero.metaFormatVal">5 Lagu · Buku ID &amp; EN</span>
+            </div>
+          </div>
+        </div>
 
-    <!-- Mobile Language Buttons -->
-    <div class="md:hidden fixed top-20 right-6 z-40">
-        <div class="flex space-x-2">
-            <button onclick="setLanguage('en')"
-                class="px-3 py-2 bg-gray-800 bg-opacity-90 rounded-lg hover:bg-gray-700 transition text-sm">
-                <i class="fas fa-flag mr-1"></i>EN
+        <div class="hero-artwork">
+          <a href="#book" class="book-cover-stage" aria-label="Open Illustrated Book">
+            <div class="book-cover-inner">
+              <img src="assets/cover_story.jpg" alt="The Man I'm Trying to Be — Dark to Light Illustrated Book Cover" />
+              <div class="book-cover-overlay">
+                <div>
+                  <div class="cover-badge-top" data-i18n="hero.coverBadge">ALBUM 26 · BUKU KISAH</div>
+                  <div class="cover-title-overlay">The Man I’m Trying to Be</div>
+                </div>
+                <div class="cover-author-overlay">R A M A</div>
+              </div>
+            </div>
+          </a>
+          <div class="spectrum-caption">
+            <span class="spectrum-dots" aria-hidden="true">
+              <span style="background:#3e5773"></span>
+              <span style="background:#56748f"></span>
+              <span style="background:#9d835e"></span>
+              <span style="background:#d49949"></span>
+              <span style="background:#f3daa4"></span>
+            </span>
+            <span data-i18n="hero.spectrum">Dari Gelap Menuju Terang</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STREAMING PLATFORMS SECTION -->
+    <section id="platforms" class="platforms-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="platforms.kicker">Platform Streaming Resmi</div>
+          <h2 class="section-title" data-i18n="platforms.title">Dengarkan Album “26”</h2>
+          <p class="section-subtitle" data-i18n="platforms.subtitle">Nikmati kelima lagu secara berurutan di platform musik pilihan Anda.</p>
+        </div>
+
+        <div class="platforms-grid reveal">
+          <a class="platform-card" data-brand="spotify" href="https://open.spotify.com/album/4NLjMwNPpkfoPwvi44lwrl?si=MUl9AdP6QZe-alPo3Wtegg" target="_blank" rel="noopener noreferrer">
+            <span class="platform-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.6 11.66 1.33a.75.75 0 0 1 .25 1.03zm1.22-2.72a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29zm.1-2.84C14.03 8.56 7.64 8.35 3.94 9.47a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 1 1-1.16 1.93z"/>
+              </svg>
+            </span>
+            <span class="platform-name">Spotify</span>
+            <span class="platform-action"><span data-i18n="platforms.open">Buka</span> &nearr;</span>
+          </a>
+
+          <a class="platform-card" data-brand="apple" href="https://music.apple.com/id/album/26-ep/1892348390" target="_blank" rel="noopener noreferrer">
+            <span class="platform-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.73-1.18 1.9-1.03 3.02 1.1.09 2.21-.55 2.89-1.37z"/>
+              </svg>
+            </span>
+            <span class="platform-name">Apple Music</span>
+            <span class="platform-action"><span data-i18n="platforms.open">Buka</span> &nearr;</span>
+          </a>
+
+          <a class="platform-card" data-brand="youtube" href="https://music.youtube.com/playlist?list=OLAK5uy_m1DAsDfbEk62rlqvmUXTcZb2e8-vFAcFY&si=LFz9IQ1DwtORLg3P" target="_blank" rel="noopener noreferrer">
+            <span class="platform-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l7 4.5-7 4.5z"/>
+              </svg>
+            </span>
+            <span class="platform-name">YouTube Music</span>
+            <span class="platform-action"><span data-i18n="platforms.open">Buka</span> &nearr;</span>
+          </a>
+
+          <a class="platform-card" data-brand="soundcloud" href="https://on.soundcloud.com/As9IouE8fUivkGrUSF" target="_blank" rel="noopener noreferrer">
+            <span class="platform-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.56 8.87V17h7.39a2.88 2.88 0 0 0 .35-5.74 4.74 4.74 0 0 0-4.63-3.79c-1.3 0-2.42.54-3.11 1.4zM9.2 17h1.4V9.45A4.6 4.6 0 0 0 9.2 9.2V17zm-2.3 0h1.4v-6.9a3.15 3.15 0 0 0-1.4.4V17zm-2.3 0H6v-5.7a2.9 2.9 0 0 0-1.4 1.1V17zm-2.3 0h1.4v-3.5a2.6 2.6 0 0 0-1.4 2.15V17z"/>
+              </svg>
+            </span>
+            <span class="platform-name">SoundCloud</span>
+            <span class="platform-action"><span data-i18n="platforms.open">Buka</span> &nearr;</span>
+          </a>
+
+          <a class="platform-card" data-brand="joox" href="https://www.joox.com/id/album/Y2zfM3co5oloFkYnHVYGeA==" target="_blank" rel="noopener noreferrer">
+            <span class="platform-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="platform-name">JOOX</span>
+            <span class="platform-action"><span data-i18n="platforms.open">Buka</span> &nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY JOURNEY HEADER -->
+    <section id="story" class="story-intro-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="story.kicker">Perjalanan Lima Lagu</div>
+          <h2 class="section-title" data-i18n="story.title">Kisah di Balik Album 26</h2>
+          <p class="section-subtitle" data-i18n="story.subtitle">Gulir ke bawah untuk menyusuri transisi cerita—dari hujan kelabu hingga cahaya pagi.</p>
+
+          <div class="journey-nav-pills">
+            <a href="#chapter-1" class="journey-pill"><span class="journey-pill-dot" style="background:#4f6c8a"></span>01 Grew Up Before Recess</a>
+            <a href="#chapter-2" class="journey-pill"><span class="journey-pill-dot" style="background:#5b7b94"></span>02 26</a>
+            <a href="#chapter-3" class="journey-pill"><span class="journey-pill-dot" style="background:#a6885c"></span>03 Not That Boy</a>
+            <a href="#chapter-4" class="journey-pill"><span class="journey-pill-dot" style="background:#d49949"></span>04 New Man, New Me</a>
+            <a href="#chapter-5" class="journey-pill"><span class="journey-pill-dot" style="background:#f3daa4"></span>05 The Man I’m Trying to Be</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: Deep Rainy Slate -->
+    <section id="chapter-1" class="chapter-band ch-1">
+      <div class="container chapter-grid reveal">
+        <div class="chapter-art-col">
+          <div class="chapter-art-frame">
+            <img src="assets/ch1_story.jpg" alt="Chapter 1 — Grew Up Before Recess illustration" loading="lazy" />
+          </div>
+        </div>
+        <div class="chapter-text-col">
+          <div class="chapter-meta" data-i18n="ch1.meta">Bab I · Lagu 01 · Pop Jazz</div>
+          <h3 class="chapter-title">Grew Up Before Recess</h3>
+          <p class="chapter-subtitle" data-i18n="ch1.subtitle">Dewasa Sebelum Bel Istirahat</p>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body" data-i18n="ch1.body">
+            Pada usia tiga belas, orang dewasa berkata cara bicaraku seperti orang berumur tiga puluh. Di dalam ransel sekolah, buku PR terselip di sebelah map hasil tes darah. Namun di depan cermin kamar mandi malam itu, aku menelusuri setiap luka bukan lagi sebagai aib—melainkan peta untuk keluar dari gelap.
+          </p>
+          <blockquote class="chapter-quote">
+            “You looked your fear dead in the face / And said, ‘You don’t get to say my name.’”
+          </blockquote>
+          <div class="chapter-actions">
+            <button type="button" class="btn-lyrics" data-open-lyrics="1">
+              <span data-i18n="btn.lyrics">Lirik Asli</span>
             </button>
-            <button onclick="setLanguage('id')"
-                class="px-3 py-2 bg-gray-800 bg-opacity-90 rounded-lg hover:bg-gray-700 transition text-sm">
-                <i class="fas fa-flag mr-1"></i>ID
+            <button type="button" class="btn-lyrics" data-jump-chapter="1">
+              <span data-i18n="btn.readChapter">Baca Bab Ini di Buku</span> &rarr;
             </button>
+          </div>
         </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-90 z-40 hidden">
-        <div class="flex flex-col items-center justify-center h-full space-y-8 text-2xl">
-            <a href="#home" onclick="toggleMenu()" class="hover:text-gray-500" data-key="nav.home">Home</a>
-            <a href="#platforms" onclick="toggleMenu()" class="hover:text-gray-500"
-                data-key="nav.platforms">Platforms</a>
-            <a href="#albumStory" onclick="toggleMenu()" class="hover:text-gray-500" data-key="nav.albumStory">Album
-                Story</a>
-        </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
-        <div class="container mx-auto text-center fade-in">
-            <div class="floating mb-8">
-                <div
-                    class="w-64 h-64 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-purple-500 border-opacity-50 album-cover-container">
-                    <img src="album_26_cover_alt.png" alt="Album 26 Cover"
-                        class="w-full h-full object-cover album-cover">
-                </div>
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold mb-6">26</h1>
-            <p class="text-xl md:text-2xl mb-8 text-gray-300" data-key="hero.subtitle">Stories of Resilience & Survival
-            </p>
-            <div class="flex justify-center space-x-4">
-                <button onclick="scrollToSection('platforms')"
-                    class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-700 transition border border-purple-500"
-                    data-key="hero.listenPlatforms">
-                    <i class="fas fa-music mr-2"></i>Listen on Platforms
-                </button>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Music Platforms Section -->
-    <section id="platforms" class="py-20 px-6 bg-black bg-opacity-30">
-        <div class="container mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-8" data-key="platforms.title">Listen to Album "26"
-            </h2>
-            <p class="text-xl text-center text-gray-300 mb-16" data-key="platforms.subtitle">Available on your favorite
-                streaming platforms</p>
-
-            <div class="max-w-4xl mx-auto text-center">
-                <button onclick="openPlatformPopup()"
-                    class="bg-purple-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-purple-700 transition transform hover:scale-105 text-lg">
-                    <i class="fas fa-globe-americas mr-3"></i>
-                    <span data-key="platforms.viewAll">View All Platforms (48+)</span>
-                </button>
-
-                <div class="mt-12">
-                    <p class="text-gray-300 mb-4" data-key="platforms.description">Get the best experience by listening
-                        to the full album on your preferred platform</p>
-                    <div class="bg-purple-900 bg-opacity-30 rounded-xl p-6 max-w-2xl mx-auto text-center">
-                        <p class="text-lg font-semibold mb-2" data-key="platforms.albumInfo">🎵 Album "26" - Stories of
-                            Resilience</p>
-                        <p class="text-gray-300" data-key="platforms.songCount">5 inspiring songs about growth and
-                            resilience</p>
-                        <p class="text-sm text-gray-400 mt-2">Release date: 22 May 2026</p>
-                    </div>
-                </div>
-            </div>
+    <!-- CHAPTER 2: Twilight Indigo -->
+    <section id="chapter-2" class="chapter-band ch-2 reversed">
+      <div class="container chapter-grid reveal">
+        <div class="chapter-art-col">
+          <div class="chapter-art-frame">
+            <img src="assets/ch2_story.jpg" alt="Chapter 2 — 26 illustration" loading="lazy" />
+          </div>
         </div>
+        <div class="chapter-text-col">
+          <div class="chapter-meta" data-i18n="ch2.meta">Bab II · Lagu 02 · Acoustic Pop</div>
+          <h3 class="chapter-title">26</h3>
+          <p class="chapter-subtitle" data-i18n="ch2.subtitle">Seperempat Abad dan Badai Tanpa Suara</p>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body" data-i18n="ch2.body">
+            Genap berusia dua puluh enam. Di luar tampak kuat dan tenang, sementara badai tanpa suara masih bergemuruh di bawah kulit. Aku tak bisa menghapus jalan keliru yang pernah kupilih, tetapi di bawah awan senja pasca-badai, seberkas cahaya emas di cakrawala berbisik bahwa bab berikutnya masih bisa kutulis ulang.
+          </p>
+          <blockquote class="chapter-quote">
+            “I’ve been through storms nobody ever sees / Fighting quiet battles underneath my skin.”
+          </blockquote>
+          <div class="chapter-actions">
+            <button type="button" class="btn-lyrics" data-open-lyrics="2">
+              <span data-i18n="btn.lyrics">Lirik Asli</span>
+            </button>
+            <button type="button" class="btn-lyrics" data-jump-chapter="2">
+              <span data-i18n="btn.readChapter">Baca Bab Ini di Buku</span> &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Platform Popup Modal -->
-    <div id="platformPopup" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden overflow-y-auto">
-        <div class="min-h-screen px-4 py-8">
-            <div class="max-w-7xl mx-auto">
-                <!-- Header -->
-                <div class="flex justify-between items-center mb-8">
-                    <h3 class="text-3xl font-bold text-white">All Streaming Platforms</h3>
-                    <button onclick="closePlatformPopup()" class="text-white hover:text-gray-300 transition">
-                        <i class="fas fa-times text-2xl"></i>
-                    </button>
-                </div>
-
-                <!-- Platform Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-                    <!-- Major Platforms -->
-                    <a href="https://open.spotify.com/album/4NLjMwNPpkfoPwvi44lwrl?si=MUl9AdP6QZe-alPo3Wtegg"
-                        target="_blank"
-                        class="bg-green-600 hover:bg-green-700 text-white rounded-lg p-4 text-center transition transform hover:scale-105">
-                        <i class="fab fa-spotify text-3xl mb-2"></i>
-                        <p class="font-semibold text-sm">Spotify</p>
-                    </a>
-
-                    <a href="https://music.apple.com/id/album/26-ep/1892348390" target="_blank"
-                        class="bg-gray-900 hover:bg-gray-800 text-white rounded-lg p-4 text-center transition transform hover:scale-105">
-                        <i class="fab fa-apple text-3xl mb-2"></i>
-                        <p class="font-semibold text-sm">Apple Music</p>
-                    </a>
-
-                    <a href="https://music.youtube.com/playlist?list=OLAK5uy_m1DAsDfbEk62rlqvmUXTcZb2e8-vFAcFY&si=LFz9IQ1DwtORLg3P"
-                        target="_blank"
-                        class="bg-red-600 hover:bg-red-700 text-white rounded-lg p-4 text-center transition transform hover:scale-105">
-                        <i class="fab fa-youtube text-3xl mb-2"></i>
-                        <p class="font-semibold text-sm">YouTube Music</p>
-                    </a>
-
-                    <!-- Additional Platforms -->
-                    <a href="https://on.soundcloud.com/As9IouE8fUivkGrUSF" target="_blank"
-                        class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg p-4 text-center transition transform hover:scale-105">
-                        <i class="fab fa-soundcloud text-3xl mb-2"></i>
-                        <p class="font-semibold text-sm">SoundCloud</p>
-                    </a>
-
-
-                    <a href="https://www.joox.com/id/album/Y2zfM3co5oloFkYnHVYGeA==" target="_blank"
-                        class="bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg p-4 text-center transition transform hover:scale-105">
-                        <i class="fas fa-play-circle text-3xl mb-2"></i>
-                        <p class="font-semibold text-sm">Joox</p>
-                    </a>
-
-                </div>
-
-                <!-- Footer Info -->
-                <div class="mt-8 text-center text-gray-300">
-                    <p class="text-sm">Release date: 22 May 2026</p>
-                    <p class="text-xs mt-2">More platforms being added regularly</p>
-                </div>
-            </div>
+    <!-- CHAPTER 3: Chiaroscuro Turning Point -->
+    <section id="chapter-3" class="chapter-band ch-3">
+      <div class="container chapter-grid reveal">
+        <div class="chapter-art-col">
+          <div class="chapter-art-frame">
+            <img src="assets/ch3_story.jpg" alt="Chapter 3 — Not That Boy illustration" loading="lazy" />
+          </div>
         </div>
+        <div class="chapter-text-col">
+          <div class="chapter-meta" data-i18n="ch3.meta">Bab III · Lagu 03 · Acoustic Pop</div>
+          <h3 class="chapter-title">Not That Boy</h3>
+          <p class="chapter-subtitle" data-i18n="ch3.subtitle">Menutup Pintu Kamar Lama</p>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body" data-i18n="ch3.body">
+            Ingatan yang dikubur hidup-hidup selalu menemukan jalannya kembali tanpa suara. Namun sore itu, di antara bayangan dingin dan seberkas cahaya hangat di lantai kayu, aku berdiri tegak dan menutup pintu kamar lama itu dari sisi luar. Apa yang terjadi padaku bukanlah identitasku—aku bukan anak itu lagi.
+          </p>
+          <blockquote class="chapter-quote">
+            “I can’t erase what’s done to me / But it’s not my identity.”
+          </blockquote>
+          <div class="chapter-actions">
+            <button type="button" class="btn-lyrics" data-open-lyrics="3">
+              <span data-i18n="btn.lyrics">Lirik Asli</span>
+            </button>
+            <button type="button" class="btn-lyrics" data-jump-chapter="3">
+              <span data-i18n="btn.readChapter">Baca Bab Ini di Buku</span> &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Warm Honey Golden Hour -->
+    <section id="chapter-4" class="chapter-band ch-4 reversed">
+      <div class="container chapter-grid reveal">
+        <div class="chapter-art-col">
+          <div class="chapter-art-frame">
+            <img src="assets/ch4_story.jpg" alt="Chapter 4 — New Man, New Me illustration" loading="lazy" />
+          </div>
+        </div>
+        <div class="chapter-text-col">
+          <div class="chapter-meta" data-i18n="ch4.meta">Bab IV · Lagu 04 · Acoustic Pop Ballad</div>
+          <h3 class="chapter-title">New Man, New Me</h3>
+          <p class="chapter-subtitle" data-i18n="ch4.subtitle">Menemukan Ampunan di Antara Reruntuhan</p>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body" data-i18n="ch4.body">
+            Orang yang paling sulit kumaafkan ternyata diriku sendiri. Di tangga kayu bercahaya sore berwarna madu, aku akhirnya berhenti membenci anak kecil di masa laluku. Ia tidak lemah—ia hanya sedang berjuang bertahan hidup agar aku bisa berdiri di sini hari ini. Sekarang aku berterima kasih padanya.
+          </p>
+          <blockquote class="chapter-quote">
+            “I don’t hate the child I was / He was trying to survive / Now I thank him I’m alive.”
+          </blockquote>
+          <div class="chapter-actions">
+            <button type="button" class="btn-lyrics" data-open-lyrics="4">
+              <span data-i18n="btn.lyrics">Lirik Asli</span>
+            </button>
+            <button type="button" class="btn-lyrics" data-jump-chapter="4">
+              <span data-i18n="btn.readChapter">Baca Bab Ini di Buku</span> &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Full Luminous Morning Sunlight -->
+    <section id="chapter-5" class="chapter-band ch-5">
+      <div class="container chapter-grid reveal">
+        <div class="chapter-art-col">
+          <div class="chapter-art-frame">
+            <img src="assets/ch5_story.jpg" alt="Chapter 5 — The Man I'm Trying to Be illustration" loading="lazy" />
+          </div>
+        </div>
+        <div class="chapter-text-col">
+          <div class="chapter-meta" data-i18n="ch5.meta">Bab V · Lagu 05 · Jazz-Pop</div>
+          <h3 class="chapter-title">The Man I’m Trying to Be</h3>
+          <p class="chapter-subtitle" data-i18n="ch5.subtitle">Belajar Mencintai Tanpa Kehilangan Diri</p>
+          <div class="chapter-rule"></div>
+          <p class="chapter-body" data-i18n="ch5.body">
+            Ketika pelajaran pertama tentang cinta datang melalui suara yang rusak, butuh keberanian besar untuk tinggal saat seseorang mengulurkan tangannya dengan tulus. Di bawah cahaya pagi yang hangat, aku pelan-pelan mengerti: cinta sejati bukanlah tekanan—ia sabar, tenang, konsisten, dan akhirnya membebaskanku.
+          </p>
+          <blockquote class="chapter-quote">
+            “I’m learning love isn’t pressure / It’s patient, steady, and true.”
+          </blockquote>
+          <div class="chapter-actions">
+            <button type="button" class="btn-lyrics" data-open-lyrics="5">
+              <span data-i18n="btn.lyrics">Lirik Asli</span>
+            </button>
+            <button type="button" class="btn-lyrics" data-jump-chapter="5">
+              <span data-i18n="btn.readChapter">Baca Bab Ini di Buku</span> &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ILLUSTRATED BOOK & PDF READER SECTION -->
+    <section id="book" class="book-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="book.kicker">Edisi Buku Berilustrasi (PDF)</div>
+          <h2 class="section-title" data-i18n="book.title">Baca Buku Lengkapnya di Sini</h2>
+          <p class="section-subtitle" data-i18n="book.subtitle">Tersedia dalam Bahasa Indonesia dan Bahasa Inggris—dengan lirik lagu asli tetap dipertahankan utuh.</p>
+        </div>
+
+        <div id="readerShell" class="reader-shell reveal">
+          <!-- Toolbar -->
+          <div class="reader-toolbar">
+            <div class="toolbar-group">
+              <div class="segmented-control" role="group" aria-label="Book Language">
+                <button type="button" class="seg-btn active" data-book-lang="id" data-i18n="book.langId">Indonesia</button>
+                <button type="button" class="seg-btn" data-book-lang="en" data-i18n="book.langEn">English</button>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Book Format">
+                <button type="button" class="seg-btn active" data-book-format="landscape" data-i18n="book.fmtLandscape">Landscape 2 Sisi</button>
+                <button type="button" class="seg-btn" data-book-format="portrait" data-i18n="book.fmtPortrait">Portrait A5</button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" id="btnFullscreenReader" class="toolbar-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                <span data-i18n="book.fullscreen">Layar Penuh</span>
+              </button>
+              <a id="btnOpenTabCurrent" class="toolbar-btn" href="books/The_Man_Im_Trying_to_Be_ID_Landscape.pdf" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="book.openTab">Buka PDF</span> &nearr;
+              </a>
+              <a id="btnDownloadCurrent" class="toolbar-btn download-cta" href="books/The_Man_Im_Trying_to_Be_ID_Landscape.pdf" download="The_Man_Im_Trying_to_Be_ID_Landscape.pdf">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="book.download">Unduh PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Canvas / PDF Display Stage -->
+          <div class="reader-stage">
+            <div class="reader-canvas-wrap">
+              <canvas id="pdfCanvas" aria-label="Interactive Book PDF Spread"></canvas>
+              <iframe id="pdfFallbackFrame" class="pdf-fallback-frame" title="The Man I'm Trying to Be PDF Reader"></iframe>
+            </div>
+            <div id="readerLoader" class="reader-loader">
+              <div class="spinner"></div>
+              <span data-i18n="book.loading">Memuat halaman buku...</span>
+            </div>
+          </div>
+
+          <!-- Page Turn Footer Bar -->
+          <div class="reader-nav-bar">
+            <div class="page-nav-controls">
+              <button type="button" id="btnPrevPage" class="toolbar-btn" disabled>
+                &larr; <span data-i18n="book.prev">Sebelumnya</span>
+              </button>
+              <span id="pageIndicator" class="page-indicator">Spread 1 / 20</span>
+              <button type="button" id="btnNextPage" class="toolbar-btn">
+                <span data-i18n="book.next">Berikutnya</span> &rarr;
+              </button>
+            </div>
+            <span class="reader-hint" data-i18n="book.hint">Gunakan tombol panah &larr; / &rarr; di keyboard untuk membalik halaman.</span>
+          </div>
+        </div>
+
+        <!-- 4 Direct Download & Quick Preview Edition Cards -->
+        <div class="download-shelf reveal">
+          <div class="edition-card">
+            <div>
+              <div class="edition-card-badge" data-i18n="book.ed1Badge">Indonesia · Buku Terbuka</div>
+              <h3 class="edition-card-title" data-i18n="book.ed1Title">Landscape 2 Sisi (ID)</h3>
+              <p class="edition-card-meta" data-i18n="book.ed1Meta">20 Spread · 40 Halaman · Ilustrasi Cerita</p>
+            </div>
+            <div class="edition-card-actions">
+              <button type="button" class="edition-link preview" data-select-edition="id-landscape" data-i18n="book.edPreview">Baca</button>
+              <a class="edition-link download" href="books/The_Man_Im_Trying_to_Be_ID_Landscape.pdf" download="The_Man_Im_Trying_to_Be_ID_Landscape.pdf" data-i18n="book.edDownload">Unduh</a>
+            </div>
+          </div>
+
+          <div class="edition-card">
+            <div>
+              <div class="edition-card-badge" data-i18n="book.ed2Badge">English · Open Book</div>
+              <h3 class="edition-card-title" data-i18n="book.ed2Title">Landscape 2 Sisi (EN)</h3>
+              <p class="edition-card-meta" data-i18n="book.ed2Meta">20 Spreads · 40 Pages · Illustrated</p>
+            </div>
+            <div class="edition-card-actions">
+              <button type="button" class="edition-link preview" data-select-edition="en-landscape" data-i18n="book.edPreview">Baca</button>
+              <a class="edition-link download" href="books/The_Man_Im_Trying_to_Be_EN_Landscape.pdf" download="The_Man_Im_Trying_to_Be_EN_Landscape.pdf" data-i18n="book.edDownload">Unduh</a>
+            </div>
+          </div>
+
+          <div class="edition-card">
+            <div>
+              <div class="edition-card-badge" data-i18n="book.ed3Badge">Indonesia · Cetak / Ponsel</div>
+              <h3 class="edition-card-title" data-i18n="book.ed3Title">Portrait A5 (ID)</h3>
+              <p class="edition-card-meta" data-i18n="book.ed3Meta">38 Halaman · Nyaman di Ponsel</p>
+            </div>
+            <div class="edition-card-actions">
+              <button type="button" class="edition-link preview" data-select-edition="id-portrait" data-i18n="book.edPreview">Baca</button>
+              <a class="edition-link download" href="books/The_Man_Im_Trying_to_Be_ID_Portrait.pdf" download="The_Man_Im_Trying_to_Be_ID_Portrait.pdf" data-i18n="book.edDownload">Unduh</a>
+            </div>
+          </div>
+
+          <div class="edition-card">
+            <div>
+              <div class="edition-card-badge" data-i18n="book.ed4Badge">English · Print / Mobile</div>
+              <h3 class="edition-card-title" data-i18n="book.ed4Title">Portrait A5 (EN)</h3>
+              <p class="edition-card-meta" data-i18n="book.ed4Meta">34 Pages · Mobile &amp; Print Ready</p>
+            </div>
+            <div class="edition-card-actions">
+              <button type="button" class="edition-link preview" data-select-edition="en-portrait" data-i18n="book.edPreview">Baca</button>
+              <a class="edition-link download" href="books/The_Man_Im_Trying_to_Be_EN_Portrait.pdf" download="The_Man_Im_Trying_to_Be_EN_Portrait.pdf" data-i18n="book.edDownload">Unduh</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING QUOTE -->
+    <section class="closing-section">
+      <div class="container reveal">
+        <div class="closing-bar" aria-hidden="true"></div>
+        <blockquote class="closing-quote" data-i18n="closing.quote">
+          “I’m not just made of my history. It doesn’t decide who I’ll be. I’m learning how to love her—and finally be free.”
+        </blockquote>
+        <p class="closing-text" data-i18n="closing.text">
+          Album “26” dan buku ini mengingatkan kita bahwa hujan tidak turun selamanya. Dari ketakutan masa kecil hingga fajar yang tenang, setiap bekas luka adalah bukti betapa gigih hati kita memilih untuk tetap bertahan.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">&copy; 2026 Radira (Rama) · Album “26” &amp; Buku The Man I’m Trying to Be.</span>
+      <div class="footer-links">
+        <a href="#home" data-i18n="nav.home">Beranda</a>
+        <a href="#platforms" data-i18n="nav.platforms">Dengarkan</a>
+        <a href="#story" data-i18n="nav.story">Kisah 5 Bab</a>
+        <a href="#book" data-i18n="nav.book">Baca Buku</a>
+      </div>
     </div>
+  </footer>
 
-
-    <!-- Album Story Section -->
-    <section id="albumStory" class="py-20 px-6 bg-black bg-opacity-20">
-        <div class="container mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-8" data-key="story.title">The Journey of 26</h2>
-            <p class="text-xl text-center text-gray-300 mb-16" data-key="story.subtitle">A Complete Story in Five
-                Chapters</p>
-
-            <div class="max-w-4xl mx-auto">
-                <div class="song-card rounded-2xl p-8 mb-12">
-                    <h3 class="text-2xl font-bold mb-6 text-gray-300" data-key="story.narrativeTitle">The Complete
-                        Narrative</h3>
-
-                    <div class="space-y-6 text-lg leading-relaxed">
-                        <p data-key="story.narrative">
-                            Album "26" is a complete journey of a young person facing life's challenges,
-                            processing experiences, and finally finding peace within themselves. This is a
-                            universal story about growth that can be experienced by anyone, of any age and background.
-                        </p>
-
-                        <div class="border-l-4 border-gray-600 pl-6 py-4">
-                            <h4 class="text-xl font-semibold mb-3 text-gray-300" data-key="story.chapter1">📖 Bab 1:
-                                Grew Up Before Recess</h4>
-                            <p class="mb-3" data-key="story.chapter1Text">
-                                Perjalanan dimulai dengan momen di mana kita harus belajar hal-hal baru lebih cepat dari
-                                yang diharapkan.
-                                Tanggung jawab datang lebih awal, tantangan membuat kita matang lebih cepat, dan kita
-                                mulai menyadari
-                                bahwa hidup tidak selalu sesederhana yang kita pikirkan.
-                            </p>
-                            <p class="text-gray-400 italic">
-                                "Sometimes the greatest growth comes from the challenges we never expected."
-                            </p>
-                        </div>
-
-                        <div class="border-l-4 border-gray-600 pl-6 py-4">
-                            <h4 class="text-xl font-semibold mb-3 text-gray-300" data-key="story.chapter2">📖 Bab 2: 26
-                            </h4>
-                            <p class="mb-3" data-key="story.chapter2Text">
-                                Di usia 26, kita mencapai titik di mana kita mulai mengevaluasi kembali arah perjalanan
-                                hidup.
-                                Ada perasaan sudah cukup dewasa, tapi juga sadar bahwa masih banyak yang perlu
-                                dipelajari.
-                                Kita mulai memahami bahwa setiap orang memiliki perjuangan internal yang tidak terlihat
-                                orang lain.
-                            </p>
-                            <p class="text-gray-400 italic">
-                                "Every age brings new wisdom, and every challenge brings new strength."
-                            </p>
-                        </div>
-
-                        <div class="border-l-4 border-gray-600 pl-6 py-4">
-                            <h4 class="text-xl font-semibold mb-3 text-gray-300" data-key="story.chapter3">📖 Bab 3: Not
-                                That Boy</h4>
-                            <p class="mb-3" data-key="story.chapter3Text">
-                                Di bab ini, kita memutuskan untuk tidak lagi menjadi versi diri yang lama.
-                                Ini adalah momen transformasi di mana kita menyadari bahwa kita punya kekuatan untuk
-                                memilih
-                                bagaimana merespons kehidupan.
-                                Masa lalu adalah guru, bukan penjara yang membatasi kita.
-                            </p>
-                            <p class="text-gray-400 italic">
-                                "Growth isn't about forgetting where we came from, it's about honoring how far we've
-                                come."
-                            </p>
-                        </div>
-
-                        <div class="border-l-4 border-gray-600 pl-6 py-4">
-                            <h4 class="text-xl font-semibold mb-3 text-gray-300" data-key="story.chapter4">📖 Bab 4: New
-                                Man, New Me</h4>
-                            <p class="mb-3" data-key="story.chapter4Text">
-                                Transformasi mencapai puncaknya di sini. Kita belajar menerima semua bagian dari
-                                perjalanan hidup,
-                                menghargai versi diri yang lebih muda karena telah melakukan yang terbaik, dan menyadari
-                                bahwa
-                                setiap bekas luka adalah bukti bahwa kita telah bertahan.
-                            </p>
-                            <p class="text-gray-400 italic">
-                                "True transformation comes when we embrace all versions of ourselves."
-                            </p>
-                        </div>
-
-                        <div class="border-l-4 border-gray-600 pl-6 py-4">
-                            <h4 class="text-xl font-semibold mb-3 text-gray-300" data-key="story.chapter5">📖 Bab 5: The
-                                Man I'm Trying to Be</h4>
-                            <p class="mb-3" data-key="story.chapter5Text">
-                                Perjalanan berakhir dengan kesadaran bahwa pertumbuhan adalah proses seumur hidup.
-                                Kita semua sedang belajar menjadi versi terbaik dari diri kita, belajar memahami hal-hal
-                                kompleks
-                                dalam hidup, dan menemukan bahwa kita tidak perlu sempurna untuk bahagia.
-                            </p>
-                            <p class="text-gray-400 italic">
-                                "We are all works in progress, and that's what makes life beautiful."
-                            </p>
-                        </div>
-
-                        <div class="mt-8 p-6 bg-gray-800 bg-opacity-30 rounded-xl">
-                            <h4 class="text-xl font-semibold mb-3 text-center text-gray-300"
-                                data-key="story.finalMessage">💫 Pesan Akhir Album</h4>
-                            <p class="text-center leading-relaxed" data-key="story.finalMessageText">
-                                Album "26" mengajarkan kita bahwa setiap tahap kehidupan memiliki nilainya sendiri.
-                                Dari masa muda yang penuh pertanyaan hingga dewasa yang penuh pemahaman,
-                                kita semua sedang dalam perjalanan untuk menjadi lebih baik setiap hari.
-                                Tidak ada akhir dari pertumbuhan, hanya babak-babak baru dalam cerita kita.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- ORIGINAL LYRICS MODAL -->
+  <div id="lyricsModal" class="lyrics-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lyricsModalTitle">
+    <div id="lyricsDialog" class="lyrics-dialog theme-dark">
+      <div class="lyrics-dialog-head">
+        <div>
+          <div id="lyricsModalKicker" class="lyrics-modal-kicker"></div>
+          <h3 id="lyricsModalTitle" class="lyrics-modal-title"></h3>
         </div>
-    </section>
-
-
-
-    <!-- Footer -->
-    <footer class="bg-black bg-opacity-30 py-8 px-6">
-        <div class="container mx-auto text-center">
-            <p class="text-purple-200" data-key="footer.copyright">&copy; 2026 Journey of Sounds. All rights reserved.
-            </p>
-        </div>
-    </footer>
-
-
-
-    <script>
-        // Mobile menu toggle
-        function toggleMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
-
-        // Smooth scrolling
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-
-
-        // Language switching functionality
-        const translations = {
-            'en': {
-                'nav.home': 'Home',
-                'nav.platforms': 'Platforms',
-                'nav.albumStory': 'Album Story',
-                'nav.instagramStory': 'IG Story',
-                'hero.subtitle': 'Stories of Resilience & Survival',
-                'hero.listenPlatforms': 'Listen on Platforms',
-                'platforms.title': 'Listen to Album "26"',
-                'platforms.subtitle': 'Available on your favorite streaming platforms',
-                'platforms.viewAll': 'View All Platforms (48+)',
-                'platforms.description': 'Get best experience by listening to full album on your preferred platform',
-                'platforms.albumInfo': '🎵 Album "26" - Stories of Resilience',
-                'platforms.songCount': '5 inspiring songs about growth and resilience',
-                'story.title': 'The Journey of 26',
-                'story.subtitle': 'A Complete Story in Five Chapters',
-                'story.narrativeTitle': 'The Complete Narrative',
-                'story.narrative': 'Album "26" is a complete journey of a young person facing life\'s challenges, processing experiences, and finally finding peace within themselves. This is a universal story about growth that can be experienced by anyone, of any age and background.',
-                'story.chapter1': '📖 Chapter 1: Grew Up Before Recess',
-                'story.chapter1Text': 'The journey begins with moments in life when we have to learn new things faster than expected. Responsibility comes earlier, challenges make us mature faster, and we start to realize that life is not always as simple as we thought.',
-                'story.chapter2': '📖 Chapter 2: 26',
-                'story.chapter2Text': 'At age 26, we reach a point where we start to re-evaluate the direction of our life journey. We feel mature enough, but also aware that there is still much to learn.',
-                'story.chapter3': '📖 Chapter 3: Not That Boy',
-                'story.chapter3Text': 'In this chapter, we decide not to be the old version of ourselves. This is a moment of transformation where we realize we have the power to choose how to respond to life.',
-                'story.chapter4': '📖 Chapter 4: New Man, New Me',
-                'story.chapter4Text': 'Transformation reaches its peak here. We learn to accept all parts of life\'s journey, appreciating the younger version of ourselves for doing their best.',
-                'story.chapter5': '📖 Chapter 5: The Man I\'m Trying to Be',
-                'story.chapter5Text': 'The journey ends with the realization that growth is a lifelong process. We are all learning to become the best version of ourselves.',
-                'story.finalMessage': 'Album "26" teaches us that every stage of life has its own value. From youth full of questions to adulthood full of understanding, we are all on a journey to become better every day.',
-                'footer.copyright': '© 2026 Journey of Sounds. All rights reserved.'
-            },
-            'id': {
-                'nav.home': 'Beranda',
-                'nav.platforms': 'Platform',
-                'nav.albumStory': 'Kisah Album',
-                'nav.instagramStory': 'IG Story',
-                'hero.subtitle': 'Kisah Ketahanan & Kelangsungan Hidup',
-                'hero.listenPlatforms': 'Dengarkan di Platform',
-                'platforms.title': 'Dengarkan Album "26"',
-                'platforms.subtitle': 'Tersedia di platform streaming favorit Anda',
-                'platforms.viewAll': 'Lihat Semua Platform (48+)',
-                'platforms.description': 'Dapatkan pengalaman terbaik dengan mendengarkan full album di platform pilihan Anda',
-                'platforms.albumInfo': '🎵 Album "26" - Stories of Resilience',
-                'platforms.songCount': '5 lagu yang menginspirasi tentang pertumbuhan dan ketahanan',
-                'story.title': 'Perjalanan 26',
-                'story.subtitle': 'Kisah Lengkap dalam Lima Bab',
-                'story.narrativeTitle': 'Kisah Lengkap',
-                'story.narrative': 'Album "26" adalah sebuah perjalanan lengkap dari seorang pemuda yang menghadapi tantangan hidup, memproses pengalaman, dan akhirnya menemukan kedamaian dalam dirinya sendiri. Ini adalah Kisah universal tentang pertumbuhan yang bisa dialami oleh siapa saja, dari segala usia dan latar belakang.',
-                'story.chapter1': '📖 Bab 1: Grew Up Before Recess',
-                'story.chapter1Text': 'Perjalanan dimulai dengan momen di mana kita harus belajar hal-hal baru lebih cepat dari yang diharapkan. Tanggung jawab datang lebih awal, tantangan membuat kita matang lebih cepat, dan kita mulai menyadari bahwa hidup tidak selalu sesederhana yang kita pikirkan.',
-                'story.chapter2': '📖 Bab 2: 26',
-                'story.chapter2Text': 'Di usia 26, kita mencapai titik di mana kita mulai mengevaluasi kembali arah perjalanan hidup. Kita merasa sudah cukup dewasa, tapi juga sadar bahwa masih banyak yang perlu dipelajari.',
-                'story.chapter3': '📖 Bab 3: Not That Boy',
-                'story.chapter3Text': 'Di bab ini, kita memutuskan untuk tidak lagi menjadi versi diri yang lama. Ini adalah momen transformasi di mana kita menyadari bahwa kita punya kekuatan untuk memilih bagaimana merespons kehidupan.',
-                'story.chapter4': '📖 Bab 4: New Man, New Me',
-                'story.chapter4Text': 'Transformasi mencapai puncaknya di sini. Kita belajar menerima semua bagian dari perjalanan hidup, menghargai versi diri yang lebih muda karena telah melakukan yang terbaik.',
-                'story.chapter5': '📖 Bab 5: The Man I\'m Trying to Be',
-                'story.chapter5Text': 'Perjalanan berakhir dengan kesadaran bahwa pertumbuhan adalah proses seumur hidup. Kita semua sedang belajar menjadi versi terbaik dari diri kita.',
-                'story.finalMessage': 'Album "26" mengajarkan kita bahwa setiap tahap kehidupan memiliki nilainya sendiri. Dari masa muda yang penuh pertanyaan hingga dewasa yang penuh pemahaman, kita semua sedang dalam perjalanan untuk menjadi lebih baik setiap hari.',
-                'footer.copyright': '© 2026 Journey of Sounds. All rights reserved.'
-            }
-        };
-
-        let currentLanguage = 'en';
-
-        function toggleLanguageMenu() {
-            const menu = document.getElementById('languageMenu');
-            menu.classList.toggle('hidden');
-        }
-
-        function setLanguage(lang) {
-            currentLanguage = lang;
-            document.getElementById('currentLang').textContent = lang.toUpperCase();
-
-            // Update all elements with data-key attribute
-            const elements = document.querySelectorAll('[data-key]');
-            elements.forEach(element => {
-                const key = element.getAttribute('data-key');
-                if (key && translations[lang][key]) {
-                    element.innerHTML = translations[lang][key];
-                }
-            });
-
-            // Update navigation
-            updateNavigation(lang);
-
-            // Close language menu
-            document.getElementById('languageMenu').classList.add('hidden');
-
-            // Save preference
-            localStorage.setItem('preferredLanguage', lang);
-        }
-
-        function getElementKey(element) {
-            // Generate key based on element content and position
-            const text = element.textContent.trim();
-            const parentClass = element.parentElement?.className || '';
-
-            if (text.includes('Home') || text.includes('Beranda')) return 'nav.home';
-            if (text.includes('Platform') || text.includes('Platforms')) return 'nav.platforms';
-            if (text.includes('Preview')) return 'nav.preview';
-            if (text.includes('Album Story') || text.includes('Kisah Album')) return 'nav.albumStory';
-            if (text.includes('Stories of Resilience')) return 'hero.subtitle';
-            if (text.includes('Listen on') || text.includes('Dengarkan di')) return 'hero.listenPlatforms';
-            if (text.includes('Preview Songs') || text.includes('Preview Lagu')) return 'hero.previewSongs';
-            if (text.includes('Listen to Album') || text.includes('Dengarkan Album')) return 'platforms.title';
-            if (text.includes('Available on') || text.includes('Tersedia di')) return 'platforms.subtitle';
-            if (text.includes('Get best experience')) return 'platforms.description';
-            if (text.includes('Song Previews') || text.includes('Preview Lagu')) return 'songs.title';
-            if (text.includes('Listen to 30-second') || text.includes('Dengarkan 30 detik')) return 'songs.subtitle';
-            if (text.includes('Preview 30')) return 'songs.previewButton';
-            if (text.includes('The Journey of 26') || text.includes('Perjalanan 26')) return 'story.title';
-            if (text.includes('Complete Story') || text.includes('Kisah Lengkap')) return 'story.subtitle';
-            if (text.includes('🎵 Album')) return 'platforms.albumInfo';
-            if (text.includes('5 inspiring') || text.includes('5 lagu')) return 'platforms.songCount';
-
-            return null;
-        }
-
-        function updateNavigation(lang) {
-            const navLinks = document.querySelectorAll('nav a[data-lang="en"]');
-            navLinks.forEach(link => {
-                const key = getElementKey(link);
-                if (key && translations[lang][key]) {
-                    link.textContent = translations[lang][key];
-                }
-            });
-        }
-
-        // Initialize language from localStorage or default to English
-        document.addEventListener('DOMContentLoaded', function () {
-            const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
-            setLanguage(savedLanguage);
-        });
-
-        // Close language menu when clicking outside
-        document.addEventListener('click', function (event) {
-            const languageMenu = document.getElementById('languageMenu');
-            const languageButton = event.target.closest('button[onclick="toggleLanguageMenu()"]');
-
-            if (!languageButton && !languageMenu.contains(event.target)) {
-                languageMenu.classList.add('hidden');
-            }
-        });
-
-        // Platform popup functionality
-        function openPlatformPopup() {
-            const popup = document.getElementById('platformPopup');
-            popup.classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
-
-        function closePlatformPopup() {
-            const popup = document.getElementById('platformPopup');
-            popup.classList.add('hidden');
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
-
-        // Close popup when clicking outside the content
-        document.addEventListener('click', function (event) {
-            const popup = document.getElementById('platformPopup');
-            const popupContent = event.target.closest('.max-w-7xl');
-
-            if (popup && !popup.classList.contains('hidden') && !popupContent && !event.target.closest('button[onclick="openPlatformPopup()"]')) {
-                closePlatformPopup();
-            }
-        });
-
-        // Close popup with Escape key
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                closePlatformPopup();
-            }
-        });
-
-
-        // Add scroll animations
-        window.addEventListener('scroll', function () {
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach(element => {
-                const rect = element.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }
-            });
-        });
-    </script>
+        <button type="button" id="lyricsCloseBtn" class="lyrics-close-btn" aria-label="Close Lyrics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="lyricsModalBody" class="lyrics-dialog-body"></div>
+    </div>
+  </div>
 </body>
-
 </html>
