@@ -1,4 +1,6 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "cleanUrls": true,
   "headers": [
     {
@@ -19,7 +21,7 @@
       ]
     },
     {
-      "source": "/books/(.*\\.pdf)",
+      "source": "/books/(.*)",
       "headers": [
         {
           "key": "Content-Type",
